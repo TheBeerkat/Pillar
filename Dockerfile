@@ -1,10 +1,9 @@
-FROM alpine:3.23 AS build
+FROM frebib/alpine-cmake:3.6 AS build
 WORKDIR /app
-RUN apk add build-base
 COPY . .
-RUN make compile
+RUN cmake . && make
 
 FROM alpine:3.23 AS final
 WORKDIR /app
 COPY --from=build /app/main .
-CMD ["/app/main", "0.0.0.0", "8082", "8081"]
+CMD ["/app/main", "::", "8082", "8081"]
